@@ -1,0 +1,47 @@
+{
+  "theme": "dark",
+  "packages": [
+    "npm:pi-subagents",
+    "npm:context-mode",
+    "npm:@dietrichgebert/ponytail",
+    "npm:pi-agy-provider",
+    "npm:pi-xai-oauth",
+    "npm:pi-advisor-flow",
+    "npm:pi-web-access",
+    "npm:pi-codex-image-gen",
+    "npm:pi-skill-palette"
+  ],
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-6.1-terra",
+  "defaultThinkingLevel": "medium",
+  "subagents": {
+    "defaultExtensions": [],
+    "agentOverrides": {
+      "scout": {"model": "openai/gpt-6-luna", "thinking": "high", "disabled": false},
+      "researcher": {
+        "model": "antigravity/gemini-4-neon",
+        "thinking": "medium",
+        "disabled": false,
+        "extensions": [{{ joinPath .chezmoi.destDir ".pi/agent/npm/node_modules/pi-agy-provider/index.ts" | toJson }}]
+      },
+      "evidence-auditor": {"disabled": true},
+      "delegate": {"disabled": true},
+      "worker": {"model": "opencode-go/deepseek-v4.1-flash", "thinking": "high", "disabled": false},
+      "reviewer": {"disabled": true},
+      "oracle": {
+        "disabled": false,
+        "model": "xai-auth/grok-4.7",
+        "thinking": "high",
+        "extensions": [{{ joinPath .chezmoi.destDir ".pi/agent/npm/node_modules/pi-xai-oauth/extensions/xai-oauth.ts" | toJson }}]
+      },
+      "claude-code": {"disabled": true},
+      "claude-code-writer": {"disabled": true},
+      "codex-exec": {"disabled": true},
+      "codex-exec-writer": {"disabled": true},
+      "cursor-agent": {"disabled": true},
+      "cursor-agent-writer": {"disabled": true},
+      "orca-cli": {"disabled": true},
+      "orchestration": {"disabled": true}
+    }
+  }
+}

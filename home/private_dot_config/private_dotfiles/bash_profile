@@ -1,0 +1,31 @@
+[ ! -f "$HOME/.config/dotfiles/zprofile" ] || . "$HOME/.config/dotfiles/zprofile"
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if ! typeset -f nvm >/dev/null 2>&1; then
+  if [ -s "$NVM_DIR/nvm.sh" ]; then
+    . "$NVM_DIR/nvm.sh"
+  elif command -v brew >/dev/null 2>&1; then
+    nvm_script="$(brew --prefix nvm 2>/dev/null)/nvm.sh"
+    [ ! -s "$nvm_script" ] || . "$nvm_script"
+    unset nvm_script
+  fi
+fi
+
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+if [ -d "$HOME/Library/Android/sdk" ]; then
+  export ANDROID_SDK_ROOT="$HOME/Library/Android/sdk"
+  for android_dir in "$ANDROID_SDK_ROOT/platform-tools" "$ANDROID_SDK_ROOT/emulator"; do
+    case ":$PATH:" in
+      *":$android_dir:"*) ;;
+      *) export PATH="$PATH:$android_dir" ;;
+    esac
+  done
+  unset android_dir
+fi
+if ! typeset -f rvm >/dev/null 2>&1 && [ -s "$HOME/.rvm/scripts/rvm" ]; then
+  . "$HOME/.rvm/scripts/rvm"
+fi
+

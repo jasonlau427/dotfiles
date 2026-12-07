@@ -1,0 +1,16 @@
+# Set up Homebrew without assuming an Intel or Apple Silicon Mac.
+if [ -x /opt/homebrew/bin/brew ]; then
+  _dotfiles_brew_prefix=/opt/homebrew
+elif [ -x /usr/local/bin/brew ]; then
+  _dotfiles_brew_prefix=/usr/local
+else
+  _dotfiles_brew_prefix=
+fi
+case ":$PATH:" in
+  *":$_dotfiles_brew_prefix/bin:"*) _dotfiles_brew_on_path=yes ;;
+  *) _dotfiles_brew_on_path= ;;
+esac
+if [ -n "$_dotfiles_brew_prefix" ] && { [ "${HOMEBREW_PREFIX:-}" != "$_dotfiles_brew_prefix" ] || [ -z "$_dotfiles_brew_on_path" ] || [ -z "${HOMEBREW_CELLAR:-}" ] || [ -z "${HOMEBREW_REPOSITORY:-}" ]; }; then
+  eval "$("$_dotfiles_brew_prefix/bin/brew" shellenv)"
+fi
+unset _dotfiles_brew_prefix _dotfiles_brew_on_path

@@ -1,0 +1,77 @@
+{{- range $path := list ".agents" ".agents/skills" ".pi" ".pi/agent" ".pi/agent/skills" ".pi/agent/extensions" ".codex" ".codex/skills" ".config" ".config/dotfiles" ".config/herdr-app" ".config/herdr-app/layouts" ".config/herdr-app/themes" ".config/herdr-app/mods" }}
+{{- $entry := lstat (joinPath $.chezmoi.destDir $path) }}
+{{- if and $entry (not $entry.isDir) }}
+{{ $path }}
+{{ $path }}/**
+{{- end }}
+{{- end }}
+{{- range $path := list ".zprofile" ".zshrc" ".bash_profile" ".config/dotfiles/zprofile" ".config/dotfiles/zshrc" ".config/dotfiles/bash_profile" ".config/starship.toml" ".pi/agent/AGENTS.md" ".pi/agent/settings.json" ".pi/agent/mcp.json" ".pi/agent/extensions/rtk.ts" ".pi/agent/extensions/subagent/config.json" ".codex/AGENTS.md" ".codex/config.toml" ".codex/keybindings.json" ".config/herdr-app/layouts/eva.png" ".config/herdr-app/layouts/eva.json" ".config/herdr-app/themes/eva.json" }}
+{{- $entry := lstat (joinPath $.chezmoi.destDir $path) }}
+{{- if and $entry (ne $entry.type "file") }}
+{{ $path }}
+{{- end }}
+{{- end }}
+{{- range $name := list "bro" "correct" "create-formal-verification-skill" "create-verification-skill" "in-your-own-words" "interrogate" "ketchup" "ketchup-video" "maintain-formal-verification-skill" "maintain-verification-skill" "make-bot-ui" "principle-encode-lessons-in-structure" "principle-exhaust-the-design-space" "principle-experience-first" "principle-guard-the-context-window" "principle-laziness-protocol" "principle-migrate-callers-then-delete-legacy-apis" "principle-never-block-on-the-human" "principle-outcome-oriented-execution" "principle-redesign-from-first-principles" "principle-subtract-before-you-add" "tdd" "typescript-best-practices" "domain-modeling" "grill-me" "grill-with-docs" "grilling" "pr" "setup-matt-pocock-skills" "to-spec" "to-tickets" "ask-matt" "find-skills" "monorepo-management" "architect" "arena" "automate-me" "benchmark-checklist" "blast-radius" "figure-it-out" "no-comments" "poteto-help" "principle-attack-the-premise" "principle-boundary-discipline" "principle-build-the-lever" "principle-explain-the-number" "principle-fix-root-causes" "principle-foundational-thinking" "principle-make-operations-idempotent" "principle-minimize-reader-load" "principle-model-the-domain" "principle-prove-it-works" "principle-separate-before-serializing-shared-state" "principle-sequence-verifiable-units" "principle-test-behavior-not-implementation" "principle-type-system-discipline" "recall" "reflect" "sharpen" "show-me-your-work" "statechart" "swarm" "teach" "technical-writing" "unslop" "how" "poteto-mode" "setup-pstack" "why" "orca-cli" "orchestration" "turborepo" "impeccable" "mastra" }}
+{{- $entry := lstat (joinPath $.chezmoi.destDir ".agents/skills" $name) }}
+{{- if and $entry (not $entry.isDir) }}
+.agents/skills/{{ $name }}
+.agents/skills/{{ $name }}/**
+{{- end }}
+{{- end }}
+{{- $compress := lstat (joinPath .chezmoi.destDir ".codex/skills/compress") }}
+{{- if and $compress (not $compress.isDir) }}
+.codex/skills/compress
+.codex/skills/compress/**
+{{- end }}
+{{- $subagent := lstat (joinPath .chezmoi.destDir ".pi/agent/extensions/subagent") }}
+{{- if and $subagent (not $subagent.isDir) }}
+.pi/agent/extensions/subagent
+.pi/agent/extensions/subagent/**
+{{- end }}
+{{- range $root := list ".agents/skills" ".codex/skills/compress" ".config/herdr-app/mods" }}
+{{- range $path := glob (joinPath $.chezmoi.destDir $root "**") }}
+{{- $entry := lstat $path }}
+{{- if and $entry (eq $entry.type "symlink") }}
+{{ trimPrefix (printf "%s/" $.chezmoi.destDir) $path }}
+{{ trimPrefix (printf "%s/" $.chezmoi.destDir) $path }}/**
+{{- end }}
+{{- end }}
+{{- end }}
+{{- $launcher := lstat (joinPath .chezmoi.destDir ".config/herdr-app/mods/workspace-launcher") }}
+{{- if and $launcher (not $launcher.isDir) }}
+.config/herdr-app/mods/workspace-launcher
+.config/herdr-app/mods/workspace-launcher/**
+{{- end }}
+{{- $ready := true }}
+{{- range $name := list "command-runner" "eva-agents" "eva-changes" "eva-chrome" "eva-files" "eva-launch" "eva-pane" "eva-spaces" "eva-status" "eva-switch" "eva-tabs" "eva-toast" "github-panel" "tabs-command-runner" }}
+{{- $mod := joinPath $.chezmoi.destDir ".config/herdr-app/mods" $name }}
+{{- $entry := lstat $mod }}
+{{- if and $entry (not $entry.isDir) }}
+.config/herdr-app/mods/{{ $name }}
+.config/herdr-app/mods/{{ $name }}/**
+{{- $ready = false }}
+{{- else if and $entry (not (stat (joinPath $mod "main.js"))) }}
+{{- $ready = false }}
+{{- end }}
+{{- end }}
+{{- range $name := list "workspace-chrome" "changes" "files" "pane" }}
+{{- if not (stat (joinPath $.chezmoi.destDir ".config/herdr-app/mods" $name "main.js")) }}
+{{- $ready = false }}
+{{- end }}
+{{- end }}
+{{- $chrome := joinPath .chezmoi.destDir ".config/herdr-app/mods/eva-chrome" }}
+{{- if and (lstat $chrome) (not (stat (joinPath $chrome "wallpaper.png"))) }}
+{{- $ready = false }}
+{{- end }}
+{{- if not $ready }}
+.config/herdr-app/layouts/eva.json
+{{- end }}
+{{- range $name := list "ask-matt" "domain-modeling" "find-skills" "grill-me" "grill-with-docs" "grilling" "impeccable" "orca-cli" "orchestration" "setup-matt-pocock-skills" "tdd" "teach" "to-spec" "to-tickets" "turborepo" }}
+{{- $link := printf ".pi/agent/skills/%s" $name }}
+{{- $skill := joinPath $.chezmoi.destDir ".agents/skills" $name "SKILL.md" }}
+{{- $skillDir := joinPath $.chezmoi.destDir ".agents/skills" $name }}
+{{- $source := joinPath $.chezmoi.sourceDir "private_dot_agents/private_skills" (printf "private_%s" $name) "SKILL.md" }}
+{{- if or (lstat (joinPath $.chezmoi.destDir $link)) (and (not (stat $skill)) (or (lstat $skillDir) (not (stat $source)))) }}
+{{ $link }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,14 @@
+{{- $start := "# >>> dotfiles managed >>>" -}}
+{{- $end := "# <<< dotfiles managed <<<" -}}
+{{- $input := .input -}}
+{{- $block := printf "%s\n%s\n%s" $start .line $end -}}
+{{- $starts := regexFindAll $start $input -1 | len -}}
+{{- $ends := regexFindAll $end $input -1 | len -}}
+{{- if and (eq $starts 0) (eq $ends 0) -}}
+  {{- if $input }}{{ $input }}{{ if not (hasSuffix "\n" $input) }}{{ "\n" }}{{ end }}{{ "\n" }}{{ end -}}
+  {{ $block }}{{ "\n" }}
+{{- else if and (eq $starts 1) (eq $ends 1) (regexMatch `(?s)# >>> dotfiles managed >>>.*?# <<< dotfiles managed <<<` $input) -}}
+  {{ regexReplaceAllLiteral `(?s)# >>> dotfiles managed >>>.*?# <<< dotfiles managed <<<` $input $block }}
+{{- else -}}
+  {{ fail "Shell or tmux configuration has mismatched dotfiles markers; review manually" }}
+{{- end -}}

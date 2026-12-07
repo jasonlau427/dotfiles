@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Keep only intended documentation visible despite a global *.md ignore rule.
+!/AGENTS.md
+!/README.md
+!/docs/PLAN.md
+!/docs/inventory.md
+!/docs/sources.md
+!/docs/skill-sources.md
+!/docs/skill-version-research.md
+!/docs/deployment-diff.md
+!/docs/agents/*.md
+!/home/private_dot_agents/private_skills/**/*.md
+!/home/private_dot_pi/private_agent/AGENTS.md
+!/home/.chezmoitemplates/codex-agents.md
+!/home/private_dot_codex/modify_AGENTS.md
+!/home/private_dot_codex/skills/private_compress/SKILL.md

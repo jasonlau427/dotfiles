@@ -1,0 +1,5 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $existing := dict -}}
+{{- if .chezmoi.stdin }}{{ $existing = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $managed := includeTemplate "pi-subagent.json" . | fromJson -}}
+{{ mergeOverwrite $existing $managed | toPrettyJson }}

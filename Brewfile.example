@@ -1,0 +1,17 @@
+# Draft shared tools. Install only after reviewing this list.
+# brew bundle --file=Brewfile.example --no-upgrade
+brew "chezmoi"
+brew "gh"
+brew "ripgrep"
+brew "fd"
+brew "rtk"
+
+# JavaScript and TypeScript. Choose Node versions per project using nvm.
+brew "nvm"
+brew "pnpm"
+
+# Python. Choose Python versions per project using uv.
+brew "uv"
+
+# Java. Choose the JDK distribution and version before adding it here.
+brew "maven"

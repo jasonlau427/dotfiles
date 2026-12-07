@@ -1,0 +1,30 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $existing := dict -}}
+{{- if .chezmoi.stdin }}{{ $existing = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $managed := includeTemplate "pi-settings.json" . | fromJson -}}
+{{- $wanted := get $managed "packages" -}}
+{{- $packages := list -}}
+{{- range $desired := $wanted -}}
+  {{- if not (kindIs "string" $desired) }}{{ fail "Managed Pi packages must be source strings; review package merging before changing the format" }}{{ end -}}
+  {{- $entry := $desired -}}
+  {{- if hasKey $existing "packages" -}}
+    {{- range $local := get $existing "packages" -}}
+      {{- $localSource := $local -}}
+      {{- if kindIs "map" $local }}{{ $localSource = get $local "source" }}{{ end -}}
+      {{- if and (kindIs "string" $localSource) (hasPrefix "npm:" $localSource) (hasPrefix "npm:" $desired) (ne $localSource $desired) (eq (regexReplaceAll `@[^/@]+$` $localSource "") (regexReplaceAll `@[^/@]+$` $desired "")) }}
+        {{- fail (printf "Pi package has conflicting version specifications for %s; review manually" $desired) -}}
+      {{- end -}}
+      {{- if and (kindIs "map" $local) (eq $localSource $desired) }}{{ $entry = $local }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $packages = append $packages $entry -}}
+{{- end -}}
+{{- if hasKey $existing "packages" -}}
+  {{- range $local := get $existing "packages" -}}
+    {{- $source := $local -}}
+    {{- if kindIs "map" $local }}{{ $source = get $local "source" }}{{ end -}}
+    {{- if not (has $source $wanted) }}{{ $packages = append $packages $local }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $_ := set $managed "packages" $packages -}}
+{{ mergeOverwrite $existing $managed | toPrettyJson }}

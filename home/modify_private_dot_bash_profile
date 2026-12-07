@@ -1,0 +1,2 @@
+{{- /* chezmoi:modify-template */ -}}
+{{ includeTemplate "include-block" (dict "input" .chezmoi.stdin "line" `if [ -f "$HOME/.config/dotfiles/bash_profile" ]; then . "$HOME/.config/dotfiles/bash_profile"; fi`) -}}

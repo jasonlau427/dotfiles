@@ -1,0 +1,68 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $original := .chezmoi.stdin -}}
+{{- $existing := dict -}}
+{{- if $original }}{{ $existing = fromToml $original }}{{ end -}}
+{{- $managed := includeTemplate "codex-config.toml" . | fromToml -}}
+{{- $expected := mergeOverwrite (deepCopy $existing) $managed -}}
+{{- if hasKey $expected "features" }}{{ $_ := unset (get $expected "features") "multi_agent" }}{{ end -}}
+{{- $lines := list -}}
+{{- $section := "" -}}
+{{- $topDone := false -}}
+{{- $featuresFound := false -}}
+{{- $seen := dict -}}
+{{- range $line := splitList "\n" $original -}}
+  {{- if regexMatch `^[[:space:]]*\[` $line -}}
+    {{- if not $topDone -}}
+      {{- range $key := list "model" "model_reasoning_effort" "personality" -}}
+        {{- if not (hasKey $seen $key) }}{{ $lines = append $lines (printf "%s = %s" $key (toJson (get $managed $key))) }}{{ end -}}
+      {{- end -}}
+      {{- $topDone = true -}}
+    {{- end -}}
+    {{- if eq $section "features" -}}
+      {{- range $key := list "hooks" "js_repl" -}}
+        {{- if not (hasKey $seen $key) }}{{ $lines = append $lines (printf "%s = %s" $key (toJson (get $managed.features $key))) }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $section = "other" -}}
+    {{- if regexMatch `^[[:space:]]*\[features\][[:space:]]*(#.*)?$` $line }}{{ $section = "features" }}{{ $featuresFound = true }}{{ end -}}
+    {{- $lines = append $lines $line -}}
+  {{- else -}}
+    {{- $key := "" -}}
+    {{- if not $topDone -}}
+      {{- range $candidate := list "model" "model_reasoning_effort" "personality" -}}
+        {{- if regexMatch (printf `^[[:space:]]*%s[[:space:]]*=` $candidate) $line }}{{ $key = $candidate }}{{ end -}}
+      {{- end -}}
+    {{- else if eq $section "features" -}}
+      {{- range $candidate := list "hooks" "js_repl" "multi_agent" -}}
+        {{- if regexMatch (printf `^[[:space:]]*%s[[:space:]]*=` $candidate) $line }}{{ $key = $candidate }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $key -}}
+      {{- if contains "#" $line }}{{ fail (printf "Cannot safely update Codex %s with an inline comment; review manually" $key) }}{{ end -}}
+      {{- $_ := set $seen $key true -}}
+      {{- if ne $key "multi_agent" -}}
+        {{- $value := get $managed $key -}}
+        {{- if eq $section "features" }}{{ $value = get $managed.features $key }}{{ end -}}
+        {{- $lines = append $lines (printf "%s = %s" $key (toJson $value)) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $lines = append $lines $line -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $topDone -}}
+  {{- range $key := list "model" "model_reasoning_effort" "personality" -}}
+    {{- if not (hasKey $seen $key) }}{{ $lines = append $lines (printf "%s = %s" $key (toJson (get $managed $key))) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq $section "features" -}}
+  {{- range $key := list "hooks" "js_repl" -}}
+    {{- if not (hasKey $seen $key) }}{{ $lines = append $lines (printf "%s = %s" $key (toJson (get $managed.features $key))) }}{{ end -}}
+  {{- end -}}
+{{- else if not $featuresFound -}}
+  {{- $lines = append $lines "[features]" -}}
+  {{- range $key := list "hooks" "js_repl" }}{{ $lines = append $lines (printf "%s = %s" $key (toJson (get $managed.features $key))) }}{{ end -}}
+{{- end -}}
+{{- $result := join "\n" $lines -}}
+{{- if not (deepEqual (fromToml $result) $expected) }}{{ fail "Codex TOML cannot be safely updated without changing other settings" }}{{ end -}}
+{{ $result -}}

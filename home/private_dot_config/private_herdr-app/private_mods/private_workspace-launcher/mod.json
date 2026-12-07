@@ -1,0 +1,14 @@
+{
+  "place": "none",
+  "title": "Workspace Launcher",
+  "focusable": true,
+  "overlay": { "width": 640, "height": 600 },
+  "palette": [
+    {
+      "title": "Workspace Launcher",
+      "command": "mod.open",
+      "args": { "name": "workspace-launcher" },
+      "words": "project tmuxinator tabs panes preview launch"
+    }
+  ]
+}
