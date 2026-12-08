@@ -21,5 +21,6 @@ for skill in skills:
         if path.is_file():
             count += 1
             assert not sensitive.search(path.read_text()), f"sensitive pattern: {path}"
-assert count == 646
+assert count == 652
+assert (root / "private_impeccable/private_scripts/VERSION").read_text().strip() == "0.1.33"
 print(f"staged skills: {len(skills)} skills, {count} files passed bounded checks")

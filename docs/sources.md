@@ -35,11 +35,17 @@ Lock 記載 76 項；逐項倉庫、路徑及可用嘅完整 commit 已篩選匯
 | `vercel/turborepo` | `turborepo` | 未記錄 |
 | `wshobson/agents` | `monorepo-management` | 未記錄 |
 
-按用戶選擇保留本機版本，已準備 74 個 skills、646 個檔案：8 個與 lock 所記 Matt Pocock commit 相符；60 個嘅本機檔案逐一對上已記錄嘅上游快照，但上游可能有額外檔案。另有 6 個（`how`、`poteto-mode`、`setup-pstack`、`why`、`impeccable`、`mastra`）與比較過嘅上游快照有差異，保留本機內容，不聲稱原 commit；其 lock 來源有 MIT 或 Apache-2.0 許可。比對結果見 `docs/skill-version-research.md`。已複製精確本機內容、檢查 symlinks 同有限度敏感資料模式，並保留八個可執行檔案屬性；現有目標目錄不覆寫。這不是完整安全審計。對應許可文本見 `licenses/`。
+按用戶選擇保留本機版本，已準備 74 個 skills、652 個檔案：8 個與 lock 所記 Matt Pocock commit 相符；60 個嘅本機檔案逐一對上已記錄嘅上游快照，但上游可能有額外檔案。另有 6 個（`how`、`poteto-mode`、`setup-pstack`、`why`、`impeccable`、`mastra`）與比較過嘅上游快照有差異，保留本機內容，不聲稱原 commit；其 lock 來源有 MIT 或 Apache-2.0 許可。比對結果見 `docs/skill-version-research.md`。已複製精確本機內容、檢查 symlinks 同有限度敏感資料模式，並保留八個可執行檔案屬性；現有目標目錄不覆寫。這不是完整安全審計。對應許可文本見 `licenses/`。
+
+其後按用戶要求，將呢部 Mac mini 現有 Impeccable 完整同步至 repo：launcher `scripts/VERSION` 為 `0.1.33`，共 69 個檔案（較之前增加 6 個）。保留本機內容及可執行屬性，未宣稱對應某個上游 commit；前述 Impeccable 上游比對屬更新前快照。更新前已檢查 symlinks 及有限度敏感資料模式，唔代表完整安全審計，亦未執行 launcher。
 
 `statechart` 包含可與上游快照比對嘅 `.out`／`.exit` 測試語料，屬軟件測試 fixtures，不是使用者對話或 shell history。Impeccable launcher 首次執行可能下載工具；Mastra 同其他 skills 亦可能執行外部命令，未於本次執行。
 
 餘下 lock 內 `gh-accounts`、`visual-evidence` 來源 `joel611/skills` 未找到再分發許可，不複製或以新版取代。`ctx-doctor`、`ctx-stats`、`ctx-upgrade`、`orca-computer-use`、`rex` 五個不在 lock；它們係工具提供嘅 discovery stubs，應由原工具重建而非當自訂來源複製。`rex` stub 記載可使用 `rex skill setup`；只作手動候選，未執行。
+
+## Pi RTK extension
+
+`home/private_dot_pi/private_agent/private_extensions/private_rtk.ts` 按用戶要求同步自呢部 Mac mini 嘅 `~/.pi/agent/extensions/rtk.ts`，保留本機 type-only imports／type guard、RTK 不可用時嘅 UI 狀態提示及 OMP 相容註解。屬本機快照，未核實對應嘅上游 commit；需要 PATH 上有相容版本嘅 `rtk`。同步唔會安裝或執行 extension。
 
 ## Codex compress skill
 
