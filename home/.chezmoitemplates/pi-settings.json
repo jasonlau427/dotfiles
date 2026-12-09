@@ -11,9 +11,9 @@
     "npm:pi-codex-image-gen",
     "npm:pi-skill-palette"
   ],
-  "defaultProvider": "openai",
-  "defaultModel": "gpt-6.1-terra",
-  "defaultThinkingLevel": "medium",
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash",
+  "defaultThinkingLevel": "high",
   "subagents": {
     "defaultExtensions": [],
     "agentOverrides": {
@@ -26,7 +26,7 @@
       },
       "evidence-auditor": {"disabled": true},
       "delegate": {"disabled": true},
-      "worker": {"model": "opencode-go/deepseek-v4.1-flash", "thinking": "high", "disabled": false},
+      "worker": {"model": "openai/gpt-6.1-terra", "thinking": "medium", "disabled": false},
       "reviewer": {"disabled": true},
       "oracle": {
         "disabled": false,
