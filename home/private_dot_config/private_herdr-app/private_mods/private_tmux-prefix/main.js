@@ -7,8 +7,8 @@ import { closeOverlay, focused, hc, nextCommand, props, run, theme } from "herdr
 const REPEAT_MS = 500;
 const BINDINGS = [
   ["c", "New tab", "tab.new"],
-  ["%", "Split right", "pane.split", { direction: "right" }],
-  ['"', "Split down", "pane.split", { direction: "down" }],
+  ["|", "Split right", "pane.split", { direction: "right" }],
+  ['-', "Split down", "pane.split", { direction: "down" }],
   ["x", "Close pane", "pane.close"],
   ["p", "New Pi agent", "tab.new", {
     name: "Pi",
